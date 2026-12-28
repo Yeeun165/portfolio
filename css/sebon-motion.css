@@ -1,0 +1,33 @@
+/* 세본앵글 상세 화면(project.html?id=sebon)의 움직임 (js/sebon-motion.js 와 짝 · project.html 만 불러옵니다)
+   이야기: 빽빽한 한 덩어리였던 화면이 네 단으로 차곡차곡 정돈됩니다.
+   숨김·시작 상태는 스크립트가 Web Animations API 로 잡습니다. 그래서 스크립트가 없거나 '움직임 줄이기'를 켠 경우,
+   또는 다른 작업(id)의 화면에서는 아래 규칙이 하나도 쓰이지 않고 화면은 지금 사이트와 같습니다.
+   .sbm · .sbm-cover 는 스크립트가 #project 에 붙이는 표시입니다. */
+.sbm {
+  /* MIXIT 움직임과 같은 이징 두 값. 스크립트가 여기서 읽어 씁니다(값은 이 한 곳에만 둡니다). */
+  --sb-ease-out: cubic-bezier(.16, 1, .3, 1);        /* 빠르게 나와 부드럽게 멈춤 */
+  --sb-ease-spring: cubic-bezier(.34, 1.4, .64, 1);  /* 살짝 지나쳤다가 돌아옴 */
+  --sb-stroke: 2px;                                  /* 네 칸 틀의 선 굵기 */
+}
+
+/* 표지 넘겨받기: 예전 화면(Before)이 먼저, 더 비뚤게 들어와 제 기울기(-4도)로 놓입니다.
+   기존 등장(settle)과 같은 길이 · 같은 출발 위치이고, 기울기와 시작 시각만 다릅니다. 끝 모습은 그대로입니다. */
+.sbm-cover .p-hero .mk-b { animation: sbm-lay 1s var(--sb-ease-out) .05s backwards; }
+@keyframes sbm-lay { from { opacity: 0; translate: var(--fx, 0) var(--fy, 40px); scale: .94; rotate: -10deg; } }
+
+/* 네 칸 틀: 리뉴얼 후 화면 위에 겹쳐 그리는, 글자 없는 가는 선입니다. 평소에는 보이지 않고(opacity 0),
+   단이 놓이는 동안만 스크립트가 보였다가 지웁니다. 화면(.dv-screen)이 위에서부터 열리므로 틀도 한 칸씩 함께 드러납니다.
+   바깥 테두리는 안쪽 그림자로, 칸 사이의 가로선 세 줄은 되풀이 무늬로 그립니다. */
+.sbm .compare figure:last-child .dv-screen::after {
+  content: ''; position: absolute; inset: 0; opacity: 0; pointer-events: none;
+  box-shadow: inset 0 0 0 var(--sb-stroke) var(--blue);
+  background: repeating-linear-gradient(to bottom, transparent 0 calc(25% - var(--sb-stroke)), var(--blue) calc(25% - var(--sb-stroke)) 25%);
+}
+
+/* 낱말 짚기: 스크립트가 낱말의 범위만 알려 주고(CSS Custom Highlight API), 여기서 색을 입힙니다.
+   글자를 감싸는 요소를 만들지 않으므로 줄바꿈과 자리가 바뀌지 않습니다. 짚는 동안에만 켜집니다.
+   바탕을 칠하면 글자를 드래그해 고른 것처럼 보여서, 파란 글자 + 밑줄로 짚습니다. */
+::highlight(sbm-word) { color: var(--blue); text-decoration: underline; text-decoration-thickness: .12em; text-underline-offset: .22em; }
+
+/* 인쇄(PDF 저장)에는 네 칸 틀을 넣지 않습니다. */
+@media print { .sbm .compare figure:last-child .dv-screen::after { display: none; } }

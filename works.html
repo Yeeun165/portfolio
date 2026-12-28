@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/ https://fonts.googleapis.com/css2; font-src https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/ https://fonts.gstatic.com; img-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>전체 작업물 · 정예은</title>
+  <meta name="description" content="정예은의 웹디자인, UI/UX, 기타 작업물 목록입니다.">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css" integrity="sha384-2nNKoOPayicGa+aRguOQuiZP+RqQ4G3jalfDeOgftkKD7zBM2gJXTwcFqCZltdv0" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="css/style.css?v=qa-9">
+</head>
+<body data-page="works">
+  <a class="skip" href="#main">본문으로 바로가기</a>
+  <header class="top">
+    <div class="wrap top-in">
+      <a class="brand" href="index.html"><img class="brand-logo brand-logo--color" src="assets/logo.png" alt="정예은" width="412" height="229"><img class="brand-logo brand-logo--mono" src="assets/logo-mono.png" alt="정예은" width="412" height="229"></a>
+      <nav aria-label="주요 메뉴">
+        <a href="index.html#about">About</a>
+        <a href="index.html#career">Career</a>
+        <a href="index.html#work">Projects</a>
+        <a href="index.html#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+  <noscript><p class="noscript">자바스크립트를 켜야 작업 목록이 보입니다.</p></noscript>
+  <main id="main">
+    <div class="wrap w-open">
+      <a class="back" href="index.html#work"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5"/><path d="M11 6l-6 6 6 6"/></svg> 메인으로</a>
+      <h1 class="p-title" id="title">전체 작업물</h1>
+      <p class="w-lead"><span class="phrase">실무와 프로젝트에서 만든 작업을 모두 모았습니다.</span> <span class="phrase">누르면 맡은 범위와 화면을 볼 수 있습니다.</span></p>
+      <div id="gallery"></div>
+    </div>
+  </main>
+  <footer class="foot">
+    <div class="wrap foot-in">
+      <span class="foot-name">정예은</span>
+      <a id="foot-mail" href="index.html#contact">Contact</a>
+      <span>© <span id="foot-year"></span> 정예은</span>
+    </div>
+  </footer>
+  <template id="icons">
+    <svg class="ic" data-ic="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
+    <svg class="ic" data-ic="out" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 16l8-8"/><path d="M9 8h7v7"/></svg>
+    <svg class="ic" data-ic="back" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5"/><path d="M11 6l-6 6 6 6"/></svg>
+    <svg class="ic" data-ic="give" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h11"/><path d="M11 7l5 5-5 5"/><path d="M20 5v14"/></svg>
+    <svg class="ic" data-ic="drop" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12"/><path d="M18 6L6 18"/></svg>
+    <svg class="ic" data-ic="check" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+  </template>
+  <script src="js/data.js?v=qa-13"></script>
+  <script src="js/company.js?v=qa-6"></script>
+  <script src="js/main.js?v=qa-7"></script>
+  <script src="js/motion.js?v=qa-2"></script>
+</body>
+</html>
