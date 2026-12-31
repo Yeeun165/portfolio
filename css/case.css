@@ -194,7 +194,7 @@ section[id] { scroll-margin-top: var(--head); }   /* '내가 한 일'에서 넘�
 .mx-stages h3::before { content: counter(stage); display: grid; place-items: center; flex: none; width: 26px; height: 26px; border-radius: 50%; background: var(--mx-mango); color: var(--mx-ink); font-size: var(--fs-xs); font-weight: 700; letter-spacing: 0; }
 .mx-stages blockquote { margin: var(--sp-3) 0 0; font-size: var(--fs-sub); font-weight: 700; line-height: 1.45; letter-spacing: -.03em; text-wrap: balance; }
 .mx-stage-key { margin-top: var(--sp-4); padding-top: var(--sp-4); border-top: 1px solid var(--mx-line-ink); font-weight: 700; color: var(--mx-mango); }
-.mx-stage-why { margin-top: var(--sp-2); font-size: var(--fs-sm); color: var(--mx-on-ink); }
+.mx-stage-why { margin-top: var(--sp-7); text-align: center; font-size: var(--fs-sm); color: var(--mx-on-ink); }
 @media (min-width: 900px) {
   .mx-stages { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .mx-stages > li { display: block; }
@@ -203,6 +203,10 @@ section[id] { scroll-margin-top: var(--head); }   /* '내가 한 일'에서 넘�
   /* 단계 사이의 화살표: 화면 그림의 가운데 높이에 둡니다 */
   .mx-stages > li + li::before { content: ''; position: absolute; left: calc(var(--gap) / -2); top: 150px; width: 12px; height: 12px; border-top: 3px solid var(--mx-mango); border-right: 3px solid var(--mx-mango); translate: -70% 0; rotate: 45deg; }
 }
+
+/* 세 칸의 줄 수를 맞춥니다: 좁은 휴대폰(따옴표 2줄)과 3열이 가장 좁은 구간(노란 줄 1줄)만 글자를 한 단계 줄입니다 */
+@media (max-width: 420px) { .mx-stages blockquote { font-size: var(--fs-text); } }
+@media (min-width: 900px) and (max-width: 1023px) { .mx-stage-key { font-size: var(--fs-sm); } }
 
 /* ── 6. 해결: 세 화면 → 여섯 단계 → 취향 → 기존 서비스 비교 ── */
 /* 서비스 흐름: 한 줄로 이어지는 여섯 단계와, 후기가 처음으로 돌아가는 고리 */
@@ -222,6 +226,14 @@ section[id] { scroll-margin-top: var(--head); }   /* '내가 한 일'에서 넘�
 .loop ol { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-1) var(--sp-3); }
 .loop ol li { display: flex; align-items: center; gap: var(--sp-3); }
 .loop ol li:not(:last-child)::after { content: ''; width: 6px; height: 6px; border-top: 2px solid currentColor; border-right: 2px solid currentColor; rotate: 45deg; }
+/* 가로 배치: 점·글·돌아오는 선을 칸의 가운데에 맞춰, 왼쪽과 오른쪽 여백을 같게 합니다 */
+@media (min-width: 900px) {
+  .flow::before { left: calc(100% / 12); right: calc(100% / 12); }
+  .flow li { padding: var(--sp-6) var(--sp-2) 0; text-align: center; }
+  .flow li::before { left: calc(50% - 7px); }
+  .flow li > span { text-wrap: balance; }
+  .loop { margin-inline: calc(100% / 12 - 1px); }
+}
 /* 취향: 망고색 판 아래로 화면이 이어집니다 */
 /* 비교표: MIXIT 열만 연한 코랄 기둥으로 구분합니다 */
 .table { position: relative; margin-top: var(--sp-5); overflow-x: auto; }

@@ -42,7 +42,7 @@ window.PORTFOLIO = {
   profile: {
     name: '정예은',
     title: 'UI/UX 디자이너',
-    email: 'dpdms5173@naver.com',
+    email: 'yaniyj24@gmail.com',
     phone: '',   // 채우면 연락처에 표시됩니다
   },
 
